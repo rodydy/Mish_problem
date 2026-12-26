@@ -91,7 +91,7 @@ static ge::graphStatus MishTilingFunc(gert::TilingContext* context)
         return ge::GRAPH_FAILED;
     }
 
-    const int64_t alignNum = static_cast<int64_t>(GetUbBlockSize()) / dtypeSize;
+    const int64_t alignNum = static_cast<int64_t>(GetUbBlockSize(context)) / dtypeSize;
     const int64_t bytesPerElement =
         QUEUE_BUFFER_NUM * 2 * dtypeSize + FLOAT_TEMP_BUFFER_NUM * static_cast<int64_t>(sizeof(float));
     const int64_t availableUb = static_cast<int64_t>(ubSize) - UB_RESERVED_SIZE;
